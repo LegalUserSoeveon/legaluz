@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LegalUz · 101–105</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ed;color:#142f36;font:17px/1.55 system-ui;margin:0 auto;padding:24px 18px;max-width:760px}header,nav{display:flex;align-items:center;gap:8px}header{justify-content:space-between;font-size:22px}h1{font:normal clamp(36px,7vw,58px) Georgia;margin:12px 0 22px}small,a{color:#12665b}button,input{font:inherit;background:white;color:inherit;border:1px solid #cedad5;border-radius:12px;padding:10px 14px}button{cursor:pointer}button:hover{border-color:#147664}button:disabled{cursor:default;opacity:1}nav button{font-size:15px;padding:10px;flex:1}button.active{background:#154a45;color:white}article,input{background:white;border-radius:16px;padding:20px;margin-top:14px;width:100%}h2{font:normal 24px Georgia;margin:8px 0}p{margin:12px 0}article button{display:block;text-align:left;width:100%;margin:10px 0}.yes{background:#c6edda}.no{background:#ffded5}footer{margin:24px 0;font-size:14px}main{min-height:300px}
+</style>
+<header><b>§ LegalUz</b><button id="lang">O‘zbekcha</button></header>
+<h1></h1><nav></nav><input type="search"><main aria-live="polite"></main><footer><a href="https://lex.uz/docs/111181" target="_blank" rel="noopener">LexUZ ↗</a> · <span></span></footer>
+<script>
+const notes=[
+[101,'Понятие сделки','Сделка направлена на возникновение, изменение или прекращение гражданских прав и обязанностей.','Bitim tushunchasi','Bitim fuqarolik huquq va burchlarini vujudga keltirish, o‘zgartirish yoki bekor qilishga qaratiladi.'],
+[102,'Виды сделок','Для односторонней сделки достаточно воли одной стороны. Договор предполагает согласованную волю двух или более сторон.','Bitim turlari','Bir tomonlama bitim uchun bir tarafning xohishi yetarli. Shartnoma ikki yoki undan ortiq tarafning kelishilgan xohishini talab qiladi.'],
+[103,'Обязанности третьих лиц','Односторонняя сделка обязывает другое лицо лишь в случаях, предусмотренных законодательными актами или соглашением с ним.','Boshqa shaxslarning burchlari','Bir tomonlama bitim boshqa shaxsga faqat qonun hujjatlarida yoki u bilan tuzilgan kelishuvda nazarda tutilgan hollarda burch yuklaydi.'],
+[104,'Условные сделки','Если от неопределённого события зависит возникновение прав и обязанностей, условие отлагательное. Если прекращение — отменительное.','Shartli bitimlar','Noaniq hodisaga huquq va burchlarning paydo bo‘lishi bog‘liq bo‘lsa, shart kechiktirish sharti, tugashi bog‘liq bo‘lsa, bekor bo‘lish sharti hisoblanadi.'],
+[105,'Форма сделки','Возможна устная или письменная форма. Молчание выражает волю в случаях, предусмотренных законодательством или соглашением сторон.','Bitim shakli','Bitim og‘zaki yoki yozma bo‘ladi. Qonunchilikda yoki taraflar kelishuvida nazarda tutilgan hollarda sukut saqlash xohishni bildiradi.']
+];
+// Article index, correct option, Russian and Uzbek prompts and choices
+const tasks=[
+[0,1,'Какова цель сделки?','Сообщить новость','Изменить гражданские права','Bitimning maqsadi nima?','Xabar berish','Fuqarolik huquqlarini o‘zgartirish'],
+[1,0,'Сколько сторон выражают волю в односторонней сделке?','Одна','Минимум две','Bir tomonlama bitimda nechta taraf xohish bildiradi?','Bitta','Kamida ikkita'],
+[4,1,'Молчание всегда означает согласие?','Да','Нет','Sukut har doim rozilikni anglatadimi?','Ha','Yo‘q'],
+[2,1,'Компания своим приказом обязала независимого соседа оплатить ремонт. Соглашения и законодательного основания нет. Достаточно приказа?','Да','Нет','Korxona o‘z buyrug‘i bilan qo‘shnisiga ta’mir haqini yukladi. Kelishuv ham, qonuniy asos ham yo‘q. Buyruq yetarlimi?','Ha','Yo‘q'],
+[3,0,'Обязанность поставить товар возникнет, только если покупатель выиграет тендер. Какое это условие?','Отлагательное','Отменительное','Xaridor tenderda yutsagina tovar yetkazish majburiyati paydo bo‘ladi. Bu qanday shart?','Kechiktirish','Bekor bo‘lish'],
+[3,1,'Действующее право пользования прекратится, если здание выкупит город. Выкуп пока под вопросом. Какое это условие?','Отлагательное','Отменительное','Shahar binoni sotib olsa, mavjud foydalanish huquqi tugaydi. Xarid hali noaniq. Bu qanday shart?','Kechiktirish','Bekor bo‘lish']
+];
+const $=s=>document.querySelector(s),main=$('main'),search=$('input');
+let l=0,mode=0,i=0,answers=[];
+const t=(r,u)=>l?u:r;
+function add(tag,str,parent=main,fn){
+ const e=document.createElement(tag); e.textContent=str;parent.append(e);if(fn)e.onclick=fn;return e
+}
+function start(m){mode=m;i=0;answers=[];search.value='';render()}
+function render(){
+ document.documentElement.lang=t('ru','uz');
+ $('#lang').textContent=t('O‘zbekcha','Русский');
+ $('h1').textContent=t('Сделки · ГК Узбекистана','Bitimlar · O‘zbekiston FK');
+ $('span').textContent=t('Учебные материалы. Сверяйся с действующей редакцией.','O‘quv materiallari. Amaldagi tahrirni tekshiring.');
+ const nav=$('nav');nav.replaceChildren();
+ [t('Статьи','Moddalar'),t('Тест','Test'),t('Казусы','Kazuslar')].forEach((v,m)=>add('button',v,nav,()=>start(m)).className=m===mode?'active':'');
+ search.hidden=!!mode;search.placeholder=t('Номер или слово','Raqam yoki so‘z');search.setAttribute('aria-label',search.placeholder);
+ main.replaceChildren();
+ if(!mode){
+ for(const n of notes.filter(n=>n.join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))){
+ const a=add('article','');add('small','§ '+n[0],a);add('h2',n[1+l*2],a);add('p',n[2+l*2],a)}
+ if(!main.children.length)add('p',t('Совпадений нет','Topilmadi'));return}
+ const list=mode===1?tasks.slice(0,3):tasks.slice(3),q=list[i],a=add('article','');
+ if(!q){add('h2',t('Верных ответов ','To‘g‘ri javoblar ')+answers.filter((v,k)=>list[k][1]===v).length+' / '+list.length,a);add('button',t('Повторить','Takrorlash'),a,()=>start(mode));return}
+ add('small',(i+1)+' / '+list.length,a);add('h2',q[2+l*3],a);
+ const done=i<answers.length;
+ for(let k=0;k<2;k++){
+ const b=add('button',q[3+l*3+k],a,()=>{answers.push(k);render()});
+ if(done){b.disabled=true;b.className=k===q[1]?'yes':'no'}}
+ if(done){const n=notes[q[0]];add('b',answers[i]===q[1]?t('Верно','To‘g‘ri'):t('Ошибка','Xato'),a);add('p','§ '+n[0]+' · '+n[2+l*2],a);
+ add('button',t('Далее →','Keyingi →'),a,()=>{i++;render()}).className='active'}
+}
+search.oninput=render;$('#lang').onclick=()=>{l=1-l;render()};render()
+</script></html>
