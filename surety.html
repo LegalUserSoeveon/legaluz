@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegalUz • Поручительство</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:850px;padding:24px 16px;background:#f6f4ec;color:#153633;font:17px/1.52 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-size:22px}a,small{color:#166653}h1,h2{font:normal clamp(30px,6vw,50px)/1.1 Georgia;margin:24px 0}h2{font-size:26px;margin:15px 0}button,select,input{font:inherit;max-width:100%;border:1px solid #b8cfc5;background:white;color:inherit;border-radius:12px;padding:12px;cursor:pointer}button:hover{border-color:#106651}nav button{flex:auto;font-size:15px}.on,button.next{background:#114e43;color:white}article{background:white;margin:18px 0;padding:clamp(16px,4vw,32px);border-radius:20px;box-shadow:0 6px 24px #0d352909}article button{display:block;text-align:left;width:100%;margin:9px 0}button:disabled{opacity:1;cursor:default}.yes{background:#daf4df;border-color:#358451}.no{background:#ffe3da;border-color:#af4732}aside{background:#f6f1df;border-left:4px solid #cb9c42;padding:14px;margin:17px 0}progress{width:100%;height:8px;accent-color:#116353}footer{font-size:14px;color:#46625b}label{display:block;margin:14px 0}select,input{display:block;margin-top:5px;width:100%}summary{cursor:pointer;padding:12px 0}details{border-top:1px solid #dee7e1}b{font-weight:650}button:focus-visible{outline:3px solid #cb9c42}
+</style></head><body>
+<header><b>§ LegalUz</b><button id="lang">O‘zbekcha</button></header>
+<h1></h1><nav></nav><main aria-live="polite"></main>
+<footer><a href="https://lex.uz/docs/111181" target="_blank" rel="noopener">LexUZ ↗</a> · <span></span></footer>
+<script>
+// Article, Russian and Uzbek versions. The first answer in each dataset is correct.
+// Answer positions change on each new attempt.
+const cases=[
+[292,["Будущая поставка","ООО письменно поручилось за оплату товара по будущему договору. Обязательство ещё не возникло. Допустимо ли это само по себе?","Да, можно обеспечить будущее обязательство","Нет, сначала нужна просрочка","Только после передачи товара","Статья допускает обеспечение будущего обязательства. Возможность такого договора и момент наступления ответственности — разные вопросы."],
+["Kelajakdagi yetkazib berish","MChJ kelajakdagi shartnoma bo‘yicha to‘lov uchun yozma kafillik berdi. Majburiyat hali vujudga kelmagan. Bunga yo‘l qo‘yiladimi?","Ha, kelajakdagi majburiyatni ta’minlash mumkin","Yo‘q, avval to‘lov kechikishi kerak","Faqat tovar topshirilgach","Kelajakdagi majburiyatga kafillik berish mumkin. Javobgarlik qachon yuzaga kelishi alohida masala."]],
+[292,["Устное обещание","Директор лично обещал кредитору отвечать за ООО. Есть свидетели, но письменной формы нет. Каково последствие?","Договор поручительства недействителен","Свидетелей достаточно","Договор действует до первого требования","Письменная форма обязательна. Здесь прямо предусмотрена недействительность, поэтому одних показаний свидетелей недостаточно."],
+["Og‘zaki va’da","Direktor kreditor oldida MChJ uchun shaxsan javob berishga og‘zaki va’da berdi. Guvohlar bor, yozma shakl yo‘q. Oqibat qanday?","Kafillik shartnomasi haqiqiy emas","Guvohlar yetarli","Shartnoma birinchi talabgacha amal qiladi","Yozma shakl majburiy. Unga rioya qilinmasa, shartnoma haqiqiy emas."]],
+[293,["Предел взыскания","Долг составляет 90 млн сумов, проценты — 8 млн. Договор ограничивает общую ответственность поручителя 60 млн, включая проценты. Сколько можно требовать с него максимум?","60 млн","68 млн","98 млн","Сначала проверь договорный предел. Проценты уже входят в 60 млн, поэтому прибавлять их сверх лимита нельзя."],
+["Javobgarlik chegarasi","Qarz 90 mln so‘m, foizlar 8 mln. Shartnomada kafilning jami javobgarligi foizlar bilan birga 60 mln so‘m bilan cheklangan. Eng ko‘p qancha talab qilish mumkin?","60 mln","68 mln","98 mln","Shartnomadagi chegara foizlarni ham qamrab oladi. Ularni yana qo‘shib bo‘lmaydi."]],
+[294,["Признание долга","Должник признал все 100 млн. У поручителя есть подтверждение ранее погашенных 25 млн. Может ли он оспорить сумму?","Да, даже после признания должником","Нет, признание связывает поручителя","Только с разрешения должника","Поручитель сохраняет возражения должника. Подтверждение частичной оплаты следует представить суду."],
+["Qarzni tan olish","Qarzdor 100 mln so‘m qarzni tan oldi. Kafilda 25 mln avval to‘langanini tasdiqlovchi hujjat bor. U summaga e’tiroz bildira oladimi?","Ha, qarz tan olingan bo‘lsa ham","Yo‘q, qarzdorning tan olishi majburiy","Faqat qarzdor ruxsati bilan","Kafil qarzdorning e’tirozlarini bildirish huquqini saqlaydi. Qisman to‘lov hujjatini sudga taqdim etish lozim."]],
+[294,["Дело без должника","Поручитель не привлёк должника в дело, проиграл и заплатил. Что вправе сделать должник при обратном требовании?","Заявить возражения, которые имел против кредитора","Автоматически отказаться от любой выплаты","Спорить только о судебных расходах","Привлечь должника было обязанностью поручителя. Нарушение сохраняет для должника возможность возражать против обратного требования."],
+["Qarzdorsiz sud","Kafil qarzdorni ishga jalb qilmadi, sudda yutqazdi va to‘ladi. Kafilning qaytarma talabiga qarshi qarzdor nima qila oladi?","Kreditorga qarshi e’tirozlarini bildira oladi","Har qanday to‘lovdan avtomatik ozod bo‘ladi","Faqat sud xarajatlariga e’tiroz bildiradi","Qarzdorni ishga jalb qilish kafilning burchi edi. Qarzdor avvalgi e’tirozlarini saqlaydi."]],
+[295,["Частичная выплата","Поручитель выплатил 40 из 100 млн основного долга, обеспеченного залогом. Особых условий нет. Какие права переходят к нему?","Требование и залоговые права в пределах выплаты","Все права на 100 млн","Только требование, залоговые права исключены","Объём перехода соответствует выплате. Кредитор также должен передать документы о требовании. Дополнительные требования о процентах и убытках рассматриваются отдельно."],
+["Qisman to‘lov","Kafil garov bilan ta’minlangan 100 mln asosiy qarzning 40 mln qismini to‘ladi. Alohida shart yo‘q. Qaysi huquqlar o‘tadi?","To‘lov hajmida talab va garov huquqlari","100 mln bo‘yicha barcha huquqlar","Faqat talab, garov huquqlarisiz","Huquqlar to‘lov hajmida o‘tadi. Kreditor talab hujjatlarini ham topshiradi. Foiz va zarar alohida baholanadi."]],
+[296,["Двойной платёж","Должник заплатил банку 75 млн и не уведомил поручителя. Тот повторно перечислил 75 млн. Как поручителю вернуть деньги?","Выбрать между взысканием лишнего с банка и регрессом к должнику","Получить по 75 млн с каждого","Требовать только с должника","Должник обязан сразу сообщить об исполнении. При повторной оплате у поручителя два альтернативных пути. Получить одну сумму дважды нельзя."],
+["Ikki marta to‘lash","Qarzdor bankka 75 mln to‘ladi, ammo kafilga xabar bermadi. Kafil yana 75 mln to‘ladi. U pulini qanday qaytaradi?","Bankdan ortiqcha to‘lovni yoki qarzdordan regress tartibida undirishni tanlaydi","Har biridan 75 mln oladi","Faqat qarzdordan talab qiladi","Qarzdor darhol xabar berishi shart. Kafil ikki yo‘ldan birini tanlaydi. Bir summani ikki marta ololmaydi."]],
+[296,["После регресса","После двойной оплаты должник уже возместил поручителю повторный платёж. У кого теперь требование к банку о возврате переплаты?","У должника","У поручителя повторно","По половине у каждого","После расчёта по регрессу лишняя сумма осталась у кредитора за счёт должника. Именно должник требует возврата неосновательно полученного."],
+["Regressdan so‘ng","Ikki marta to‘lovdan keyin qarzdor kafilga ortiqcha to‘lovni qopladi. Endi bankdan ortiqcha pulni kim talab qiladi?","Qarzdor","Kafil yana bir marta","Har biri yarmidan","Regress qoplangach, kreditor asossiz olgan summani qaytarishni qarzdor talab qiladi."]],
+[297,["Цена услуги","Договор не говорит о безвозмездности или размере вознаграждения. Есть ли у поручителя право на вознаграждение по общему правилу?","Да, размер нужно выяснить отдельно","Нет, поручительство всегда бесплатно","Да, ровно 10% долга","Право на оплату действует по умолчанию. Сама статья не устанавливает фиксированный процент."],
+["Xizmat haqi","Shartnomada bepul xizmat yoki haq miqdori ko‘rsatilmagan. Umumiy qoidaga ko‘ra kafil haq olish huquqiga egami?","Ha, miqdor alohida aniqlanadi","Yo‘q, kafillik doim bepul","Ha, qarzning aynan 10 foizi","Shartnomada boshqacha qoida bo‘lmasa, kafil haq olishga haqli. Modda qat’iy foiz belgilamaydi."]],
+[298,["Изменение ставки","Банк и должник повысили ставку с 18 до 27%. Это увеличило ответственность поручителя, который согласия не давал. Последствие?","Поручительство прекращается","Оно всегда сохраняется по старой ставке","Поручитель обязан платить по новой ставке","Важны оба факта — неблагоприятное изменение и отсутствие согласия поручителя."],
+["Stavka oshishi","Bank va qarzdor stavkani 18 foizdan 27 foizga oshirdi. Kafilning javobgarligi oshdi, u rozilik bermadi. Oqibat qanday?","Kafillik bekor bo‘ladi","Eski stavka doim saqlanadi","Kafil yangi stavkada to‘laydi","Kafil uchun salbiy o‘zgarish yuz berdi va u rozilik bermadi. Ikkala holat ham muhim."]],
+[298,["Новый должник","С согласия банка долг перевели на другую компанию. Поручитель не соглашался отвечать за неё. Что произошло?","Поручительство прекратилось","Оно автоматически перешло к новой компании","Всё зависит только от суммы долга","Изменился должник. Одного согласия кредитора на перевод долга недостаточно для сохранения поручительства."],
+["Yangi qarzdor","Bank roziligi bilan qarz boshqa kompaniyaga o‘tkazildi. Kafil yangi qarzdor uchun javob berishga rozi bo‘lmadi. Natija qanday?","Kafillik bekor bo‘ldi","Kafillik avtomatik ravishda yangi kompaniyaga o‘tdi","Faqat qarz miqdori muhim","Qarzdor almashdi. Kafillik saqlanishi uchun kreditorning roziligi o‘zi yetmaydi."]],
+[298,["Претензия вместо иска","Срок поручительства не установлен. Платёж был назначен на 12 марта 2025 года. В феврале 2026 года банк направил претензию. Иск к поручителю предъявлен только 20 апреля 2026 года. Что с поручительством?","Прекратилось по истечении годичного срока","Письмо продлило поручительство на год","Действует три года с письма","При известном сроке платежа отсчёт привязан к нему. Статья требует предъявить иск к поручителю. Обычная претензия это условие не выполняет."],
+["Talabnoma va da’vo","Kafillik muddati belgilanmagan. To‘lov sanasi 2025-yil 12-mart. Bank 2026-yil fevralda talabnoma yubordi. Kafilga faqat 2026-yil 20-aprelda da’vo qildi. Natija qanday?","Bir yillik muddat tugab kafillik bekor bo‘lgan","Xat kafillikni bir yilga uzaytirgan","Xatdan boshlab uch yil amal qiladi","To‘lov sanasi ma’lum. Kafilga da’vo qilish talab etiladi. Oddiy talabnoma buning o‘rnini bosmaydi."]]
+];
+const $=s=>document.querySelector(s),root=$('main'),t=(r,u)=>uz?u:r;
+let uz=false,mode=0,kind=0,dates=['2025-03-12','2025-01-20','2026-09-15'];
+function el(tag,text,parent=root,fn){
+ const e=document.createElement(tag);e.textContent=text;parent.append(e);if(fn)e.onclick=fn;return e
+}
+function shuffle(list){
+ const a=list.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
+}
+function fresh(ids){return {ids,pos:0,picks:[],orders:ids.map(()=>shuffle([0,1,2]))}}
+let state=fresh(cases.map((_,i)=>i));
+function restart(ids){state=fresh(ids);mode=0;draw()}
+function quiz(){
+ const {ids,pos,picks,orders}=state;
+ const wrong=ids.filter((_,i)=>picks[i]>0);
+ const score=picks.length-wrong.length;
+ const a=el('article','');
+ const row=el('div','',a);row.className='row';
+ el('small',t('Отвечено ','Javoblar ')+picks.length+' / '+ids.length,row);
+ el('small',t('Верно ','To‘g‘ri ')+score,row);
+ const bar=el('progress','',a);bar.max=ids.length;bar.value=picks.length;
+ if(pos===ids.length){
+ el('h2',t('Результат ','Natija ')+Math.round(100*score/ids.length)+'%',a);
+ if(wrong.length){
+ el('p',t('Повтори статьи ','Moddalarni takrorla ')+[...new Set(wrong.map(id=>cases[id][0]))].join(', '),a);
+ el('button',t('Разобрать ошибки','Xatolarni qayta ishlash')+' · '+wrong.length,a,()=>restart(wrong)).className='next'
+ }else el('p',t('Все задачи этого раунда решены верно.','Bu bosqichdagi barcha javoblar to‘g‘ri.'),a);
+ el('button',t('Все 12 в случайном порядке','12 ta kazus aralash tartibda'),a,()=>restart(shuffle(cases.map((_,i)=>i))));
+ ids.forEach((id,k)=>{
+ const q=cases[id][uz?2:1],d=el('details','',a);
+ el('summary',(picks[k]===0?'✓ ':'× ')+q[0]+' · § '+cases[id][0],d);
+ el('p',q[1],d);el('p',t('Твой ответ — ','Javobing — ')+q[2+picks[k]],d);el('b',q[2],d);el('p',q[5],d)
+ });return}
+ const c=cases[ids[pos]],q=c[uz?2:1],done=picks.length>pos;
+ el('h2',(pos+1)+'. '+q[0],a);el('p',q[1],a);
+ orders[pos].forEach((v,k)=>{
+ const b=el('button',String.fromCharCode(65+k)+' · '+q[2+v],a,()=>{if(picks.length===pos){picks.push(v);draw()}});
+ if(done){b.disabled=true;b.className=v===0?'yes':v===picks[pos]?'no':''}
+ });
+ if(done){
+ const box=el('aside','',a);
+ el('b',(picks[pos]===0?t('Верно','To‘g‘ri'):t('Ошибка','Xato'))+' · '+t('ст. '+c[0],c[0]+'-modda'),box);
+ el('p',q[2]+'. '+q[5],box);
+ el('button',pos+1===ids.length?t('Итоги','Natija'):t('Дальше →','Keyingi →'),a,()=>{state.pos++;draw()}).className='next'
+ }
+}
+function deadline(value,type){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';
+ const [y,m,d]=value.split('-').map(Number);
+ if(y<1900||y>2099||new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10)!==value)return '';
+ if(type!==2&&m===2&&d===29)return null;
+ return value.slice(8)+'.'+value.slice(5,7)+'.'+(y+(type===2?0:1))
+}
+function calendar(){
+ const a=el('article','');el('small','§ 147 · § 298',a);
+ el('h2',t('От какой даты считать год?','Bir yil qaysi sanadan hisoblanadi?'),a);
+ const label=el('label',t('Условия задачи','Vaziyat'),a),s=el('select','',label);
+ [t('Срок поручительства не задан, дата платежа известна','Kafillik muddati yo‘q, to‘lov sanasi aniq'),t('Срок поручительства не задан, долг до востребования или срок не определить','Kafillik muddati yo‘q, qarz talab bo‘yicha yoki muddatni aniqlab bo‘lmaydi'),t('В договоре указана дата окончания поручительства','Kafillikning tugash sanasi aniq')].forEach(v=>el('option',v,s));
+ s.selectedIndex=kind;s.onchange=()=>{kind=s.selectedIndex;draw()};
+ const field=el('label',[t('Дата исполнения основного обязательства','Asosiy majburiyatni bajarish sanasi'),t('Дата заключения договора поручительства','Kafillik shartnomasi tuzilgan sana'),t('Дата окончания по договору','Shartnomadagi tugash sanasi')][kind],a);
+ const input=el('input','',field);input.type='date';input.min='1900-01-01';input.max='2099-12-31';input.value=dates[kind];
+ const out=el('aside','',a);
+ function update(){
+ dates[kind]=input.value;const result=deadline(input.value,kind);
+ out.replaceChildren();
+ if(!result){el('p',result===null?t('Для 29 февраля проверь правила исчисления срока отдельно.','29-fevral uchun muddatni alohida tekshir.'):t('Укажи дату с 1900 по 2099 год.','1900–2099 oralig‘idagi sanani tanla.'),out);return}
+ el('small',kind===2?t('Договорная дата','Shartnomadagi sana'):t('Календарный ориентир','Kalendar bo‘yicha sana'),out);
+ el('h2',result,out);
+ el('p',[t('Один год от срока платежа. Дата подписания поручительства здесь не определяет начало отсчёта.','To‘lov muddatidan bir yil. Kafillik imzolangan sana hisob uchun asos emas.'),t('Один год от заключения поручительства. Позднее требование банка не меняет исходную дату.','Kafillik shartnomasi tuzilganidan bir yil. Bankning keyingi talabi boshlang‘ich sanani o‘zgartirmaydi.'),t('Используй срок из договора. Дополнительный год не прибавляется.','Shartnomadagi muddat qo‘llanadi. Yana bir yil qo‘shilmaydi.')][kind],out)
+ }
+ input.oninput=update;update();
+ el('p',t('Учебный расчёт для одного платежа. Проверь, предъявлен ли иск именно к поручителю, а также возможные основания досрочного прекращения. Переносы дат и режим работы суда не учитываются.','Bir to‘lov uchun o‘quv hisobi. Da’vo aynan kafilga berilganini va kafillik avvalroq bekor bo‘lmaganini tekshir. Sana ko‘chishi va sud ish vaqti hisobga olinmaydi.'),a)
+}
+function guide(){
+ const a=el('article','');el('h2',t('Как разобрать дело','Vaziyatni tahlil qilish'),a);
+ [t('Проверь письменную форму и какое обязательство обеспечено.','Yozma shaklni va qaysi majburiyat ta’minlanganini tekshir.'),t('Сопоставь требование с договорным лимитом и процентами.','Talabni shartnomadagi chegara va foizlar bilan solishtir.'),t('Собери возражения и привлеки должника к делу.','E’tirozlarni yig‘ va qarzdorni ishga jalb qil.'),t('Определи сумму выплаты и запроси документы кредитора.','To‘lov miqdorini aniqlab, kreditordan hujjatlarni so‘ra.'),t('Сверь платежи и уведомления. При двойной оплате выбери один путь возврата.','To‘lovlar va xabarlarni solishtir. Takroriy to‘lovda bir yo‘lni tanla.'),t('Проверь условия оплаты услуг поручителя.','Kafilning xizmat haqi shartlarini tekshir.'),t('Проверь прекращение долга, изменение условий, перевод долга, отказ принять надлежащее исполнение в срок и истечение поручительства.','Qarz tugashi, shartlar o‘zgarishi, qarz o‘tkazilishi, muddatida lozim darajadagi ijroni qabul qilish rad etilishi va kafillik muddati tugashini tekshir.')].forEach((v,i)=>{el('small','§ '+(292+i),a);el('p',v,a)})
+}
+function draw(){
+ document.documentElement.lang=uz?'uz':'ru';
+ $('h1').textContent=t('Поручительство','Kafillik');
+ $('#lang').textContent=t('O‘zbekcha','Русский');
+ $('span').textContent=t('ГК Узбекистана · Учебные ситуации. Сверяйся с актуальной редакцией.','O‘zbekiston FK · O‘quv misollari. Amaldagi tahrirni tekshir.');
+ const nav=$('nav');nav.replaceChildren();
+ [t('Казусы','Kazuslar'),t('Сроки','Muddatlar'),t('Памятка','Qo‘llanma')].forEach((name,k)=>el('button',name,nav,()=>{mode=k;draw()}).className=k===mode?'on':'');
+ root.replaceChildren();[quiz,calendar,guide][mode]()
+}
+$('#lang').onclick=()=>{uz=!uz;draw()};draw()
+</script></body></html>
